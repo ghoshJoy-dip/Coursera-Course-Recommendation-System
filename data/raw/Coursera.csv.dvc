@@ -1,0 +1,5 @@
+outs:
+- md5: 2c0d577b38db6f94ea565d926e139396
+  size: 1340007
+  hash: md5
+  path: Coursera.csv
