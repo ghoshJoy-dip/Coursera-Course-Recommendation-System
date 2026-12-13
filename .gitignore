@@ -18,3 +18,5 @@ chroma_db/
 # OS / IDE files
 .DS_Store
 Thumbs.db
+
+data/processed/
