@@ -66,7 +66,7 @@ Evaluated via `src/evaluate.py` on a 30-query benchmark (`tests/eval_queries.jso
 
 ![Offline Retrieval Benchmark](docs/assets/eval_benchmark.png)
 
-![Live User Feedback Telemetry](docs/assets/feedback_monitor.jpg)
+![Live User Feedback Telemetry](docs/assets/feedback_monitor.png)
 
 ---
 
