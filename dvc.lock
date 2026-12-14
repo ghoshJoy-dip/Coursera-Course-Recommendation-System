@@ -1,0 +1,68 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python -m src.preprocessing
+    deps:
+    - path: data/raw/Coursera.csv
+      hash: md5
+      md5: 2c0d577b38db6f94ea565d926e139396
+      size: 1340007
+    - path: src/preprocessing.py
+      hash: md5
+      md5: 508003f1a0954c69024c05e93bb048c0
+      size: 5901
+    outs:
+    - path: data/processed/courses_clean.csv
+      hash: md5
+      md5: 23c1955de82a89f03bdf30711f0338e5
+      size: 2135420
+  build_index:
+    cmd: python -m src.retriever_semantic --build
+    deps:
+    - path: data/processed/courses_clean.csv
+      hash: md5
+      md5: 23c1955de82a89f03bdf30711f0338e5
+      size: 2135420
+    - path: src/retriever_semantic.py
+      hash: md5
+      md5: a15a2a18bbfaa1029ed734def561b7fb
+      size: 12094
+    outs:
+    - path: data/chroma_db
+      hash: md5
+      md5: cc0c032f3929c681bd29916eed9287b7.dir
+      size: 17602552
+      nfiles: 6
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+    - path: data/chroma_db
+      hash: md5
+      md5: 63be22c9a5318b34529a4f4b43fa856d.dir
+      size: 17602552
+      nfiles: 6
+    - path: data/processed/courses_clean.csv
+      hash: md5
+      md5: 23c1955de82a89f03bdf30711f0338e5
+      size: 2135420
+    - path: src/evaluate.py
+      hash: md5
+      md5: 51b7c53a846119776ffd389857612cb2
+      size: 9471
+    - path: src/retriever_bm25.py
+      hash: md5
+      md5: 0519b5714f3f2d7b2434aca81e14a27f
+      size: 6322
+    - path: src/retriever_semantic.py
+      hash: md5
+      md5: a15a2a18bbfaa1029ed734def561b7fb
+      size: 12094
+    - path: tests/eval_queries.json
+      hash: md5
+      md5: a71220a4c5ac9beede5b144ade7cc282
+      size: 5332
+    outs:
+    - path: reports/eval_metrics.json
+      hash: md5
+      md5: 070404f4ee05abb6ce6fcf68c0deb21e
+      size: 561

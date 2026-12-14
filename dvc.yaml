@@ -1,0 +1,30 @@
+# Reproducible DVC pipeline: raw CSV -> cleaned data -> ChromaDB index -> MLflow benchmark
+stages:
+  preprocess:
+    cmd: python -m src.preprocessing
+    deps:
+      - src/preprocessing.py
+      - data/raw/Coursera.csv
+    outs:
+      - data/processed/courses_clean.csv
+
+  build_index:
+    cmd: python -m src.retriever_semantic --build
+    deps:
+      - src/retriever_semantic.py
+      - data/processed/courses_clean.csv
+    outs:
+      - data/chroma_db
+
+  evaluate:
+    cmd: python -m src.evaluate
+    deps:
+      - src/evaluate.py
+      - src/retriever_bm25.py
+      - src/retriever_semantic.py
+      - data/processed/courses_clean.csv
+      - data/chroma_db
+      - tests/eval_queries.json
+    metrics:
+      - reports/eval_metrics.json:
+          cache: false

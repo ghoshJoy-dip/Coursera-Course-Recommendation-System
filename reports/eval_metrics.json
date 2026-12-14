@@ -1,0 +1,22 @@
+{
+  "v1_bm25_baseline": {
+    "hit_rate_at_5": 0.7,
+    "mrr_at_5": 0.4833,
+    "recall_at_5": 0.2729,
+    "avg_latency_ms": 14.41,
+    "conceptual_hit_rate_at_5": 0.4,
+    "conceptual_mrr_at_5": 0.2,
+    "keyword_hit_rate_at_5": 1.0,
+    "keyword_mrr_at_5": 0.7667
+  },
+  "v2_semantic_chromadb": {
+    "hit_rate_at_5": 1.0,
+    "mrr_at_5": 0.92,
+    "recall_at_5": 0.4503,
+    "avg_latency_ms": 33.98,
+    "conceptual_hit_rate_at_5": 1.0,
+    "conceptual_mrr_at_5": 1.0,
+    "keyword_hit_rate_at_5": 1.0,
+    "keyword_mrr_at_5": 0.84
+  }
+}
