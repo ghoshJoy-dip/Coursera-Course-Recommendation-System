@@ -20,3 +20,6 @@ chroma_db/
 Thumbs.db
 
 data/processed/
+
+# Local Streamlit user feedback logs
+logs/

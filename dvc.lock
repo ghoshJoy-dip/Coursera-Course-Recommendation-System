@@ -25,21 +25,21 @@ stages:
       size: 2135420
     - path: src/retriever_semantic.py
       hash: md5
-      md5: a15a2a18bbfaa1029ed734def561b7fb
-      size: 12094
+      md5: 8f56357ce1b83ffb2e8c1fcdfcbd2215
+      size: 12392
     outs:
     - path: data/chroma_db
       hash: md5
-      md5: cc0c032f3929c681bd29916eed9287b7.dir
-      size: 17602552
+      md5: db0a89116a8b2782486f34d88535434c.dir
+      size: 17631224
       nfiles: 6
   evaluate:
     cmd: python -m src.evaluate
     deps:
     - path: data/chroma_db
       hash: md5
-      md5: 63be22c9a5318b34529a4f4b43fa856d.dir
-      size: 17602552
+      md5: 8936cdc8116acbaf4b7ef9f6a1b09772.dir
+      size: 17631224
       nfiles: 6
     - path: data/processed/courses_clean.csv
       hash: md5
@@ -55,14 +55,14 @@ stages:
       size: 6322
     - path: src/retriever_semantic.py
       hash: md5
-      md5: a15a2a18bbfaa1029ed734def561b7fb
-      size: 12094
+      md5: 8f56357ce1b83ffb2e8c1fcdfcbd2215
+      size: 12392
     - path: tests/eval_queries.json
       hash: md5
-      md5: a71220a4c5ac9beede5b144ade7cc282
-      size: 5332
+      md5: c12120abbad260b381ed22ab21906c07
+      size: 17984
     outs:
     - path: reports/eval_metrics.json
       hash: md5
-      md5: 070404f4ee05abb6ce6fcf68c0deb21e
-      size: 561
+      md5: aa5835fb06225d98a943093d1c3f3bcf
+      size: 585

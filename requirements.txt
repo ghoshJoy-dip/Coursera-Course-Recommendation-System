@@ -3,3 +3,4 @@ pydantic==2.14.4
 rank-bm25==0.2.2
 sentence-transformers==6.3.0
 chromadb==1.5.9
+streamlit==1.68.0

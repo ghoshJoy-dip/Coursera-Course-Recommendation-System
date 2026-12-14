@@ -147,3 +147,43 @@ def test_build_index_missing_columns_raises(tmp_path: Path) -> None:
 
     with pytest.raises(ValueError, match="Missing required columns"):
         build_index(csv_path=bad_csv, persist_dir=tmp_path / "chroma_bad")
+
+
+def test_search_min_score_cutoff(tmp_path: Path) -> None:
+    """Verify min_score filters out low-similarity matches cleanly."""
+    csv_path = tmp_path / "courses_clean.csv"
+    chroma_dir = tmp_path / "chroma_test"
+    _sample_clean_df().to_csv(csv_path, index=False)
+
+    build_index(csv_path=csv_path, persist_dir=chroma_dir)
+    retriever = SemanticCourseRetriever(persist_dir=chroma_dir)
+
+    # An unreachable threshold should drop all rows and return the standard schema
+    results = retriever.search(
+        query="teaching computers to recognize objects in photos",
+        top_k=5,
+        min_score=0.99,
+    )
+    assert results.empty
+    assert list(results.columns) == OUTPUT_COLUMNS
+
+def test_search_min_score_keeps_results_above_threshold(tmp_path: Path) -> None:
+    """Verify min_score drops only rows below the threshold and keeps the rest."""
+    csv_path = tmp_path / "courses_clean.csv"
+    chroma_dir = tmp_path / "chroma_test"
+    _sample_clean_df().to_csv(csv_path, index=False)
+
+    build_index(csv_path=csv_path, persist_dir=chroma_dir)
+    retriever = SemanticCourseRetriever(persist_dir=chroma_dir)
+    query = "teaching computers to recognize objects in photos"
+
+    baseline = retriever.search(query=query, top_k=5)
+    assert len(baseline) >= 2
+
+    scores = sorted(baseline["semantic_score"].tolist())
+    threshold = (scores[0] + scores[1]) / 2
+
+    filtered = retriever.search(query=query, top_k=5, min_score=threshold)
+
+    assert 0 < len(filtered) < len(baseline)
+    assert (filtered["semantic_score"] >= threshold).all()

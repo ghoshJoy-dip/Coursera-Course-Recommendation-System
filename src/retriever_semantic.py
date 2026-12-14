@@ -192,6 +192,7 @@ class SemanticCourseRetriever:
         duration: str | None = None,
         learning_product: str | None = None,
         min_rating: float | None = None,
+        min_score: float | None = None,
     ) -> pd.DataFrame:
         """Retrieve top-k semantically similar courses with optional metadata filters.
 
@@ -202,6 +203,7 @@ class SemanticCourseRetriever:
             duration: Optional duration filter (e.g., "1 - 4 Weeks").
             learning_product: Optional format filter (e.g., "Course").
             min_rating: Optional minimum course rating threshold (0.0 to 5.0).
+            min_score: Optional minimum cosine similarity threshold (-1.0 to 1.0).
 
         Returns:
             Ranked DataFrame of matching courses with a `semantic_score` column.
@@ -243,6 +245,8 @@ class SemanticCourseRetriever:
         for cid, meta, doc, dist in zip(ids, metadatas, documents, distances):
             # ChromaDB cosine distance = 1 - cosine_similarity
             similarity = round(float(1.0 - dist), 4)
+            if min_score is not None and similarity < min_score:
+                continue
             rows.append(
                 {
                     "course_id": cid,
@@ -259,6 +263,9 @@ class SemanticCourseRetriever:
                     "semantic_score": similarity,
                 }
             )
+
+        if not rows:
+            return pd.DataFrame(columns=OUTPUT_COLUMNS)
 
         results = pd.DataFrame(rows, columns=OUTPUT_COLUMNS)
         results = results.sort_values(
